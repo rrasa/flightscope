@@ -1,12 +1,38 @@
 # FlightScope
 
-Interactive historical route explorer, flight simulator, OpenSky radar snapshots and 2013 NYC analytics. Independent portfolio project by Muhammad Rasya Samrid Pratama.
+[**Explore the globe**](https://flightscope-five.vercel.app/) · [Training pipeline](prepare.py) · [Saved model and scores](web/model.json)
 
-## Run
+Start with **CGK → HND** in the route explorer. Follow the simulated flight from Jakarta to Tokyo, then switch to **Radar** and check the observation time. The globe combines historical routes with a separate feed of aircraft positions.
 
-Use Node 22+, npm ci, npm run build and npm test. The build bundles React, Three.js and local assets into web/. The test initializes an ephemeral PGlite instance with PostGIS, imports all routes, checks counts, and checks Jakarta–Tokyo distance.
+## How well can we estimate delays?
 
-For the local service install requirements.txt and run uvicorn api:app. The dashboard is at / and API docs at /docs. With no database it uses archived JSON. To enable database-backed route lookup, set DATABASE_URL to a dedicated PostgreSQL database with PostGIS, run python api.py once, then start uvicorn. Import replaces the flightscope.schedule data. The Vercel deployment uses the precomputed files and a cached OpenSky proxy, so it needs no Python server or database credentials.
+The delay models use 2013 departures from New York City. The exported results cover **208,543 training flights** and **67,270 held-out flights**.
+
+| Question | XGBoost evaluation | Interpretation |
+| --- | --- | --- |
+| Will the flight arrive at least 15 minutes late? | ROC AUC **0.696** | The model ranked a randomly chosen delayed flight above a randomly chosen non-delayed one about 70% of the time. |
+| How many minutes late will it arrive? | Mean absolute error **20.317 minutes** | Predictions missed by about 20 minutes on average. Early arrivals count as zero delay. |
+
+The split holds out the last days of each month from March through December. Training includes later months than some test flights, and weather comes from the scheduled hour. These scores describe a retrospective experiment. A future deployment would need a chronological test with only information available at prediction time.
+
+## Run locally
+
+With Node.js 22 or newer, run the following commands from the repository root.
+
+```sh
+npm ci
+npm run build
+npm test
+```
+
+The build bundles React, Three.js and local assets into `web/`. The test loads the routes into a temporary PGlite database with PostGIS and checks route counts and the Jakarta–Tokyo distance.
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn api:app
+```
+
+The dashboard is at `/` and the API documentation is at `/docs`. With no database it uses archived JSON. To enable database-backed route lookup, set DATABASE_URL to a dedicated PostgreSQL database with PostGIS, run python api.py once, then start uvicorn. Import replaces the flightscope.schedule data. The Vercel deployment uses the precomputed files and a cached OpenSky proxy, so it needs no Python server or database credentials.
 
 ## Data and assumptions
 
