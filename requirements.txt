@@ -1,0 +1,10 @@
+setuptools<81
+pandas
+numpy
+requests
+nycflights13
+scikit-learn
+xgboost-cpu
+fastapi
+uvicorn
+psycopg[binary]
