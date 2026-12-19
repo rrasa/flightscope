@@ -1,6 +1,8 @@
 # FlightScope
 
-[**Explore the globe**](https://flightscope-five.vercel.app/) · [Training pipeline](prepare.py) · [Saved model and scores](web/model.json) · [Notebook](analysis-check.ipynb) · [CI](https://github.com/rrasa/flightscope/actions/workflows/check-results.yml)
+[![Lihat Notebook Kaggle](https://img.shields.io/badge/Lihat%20Notebook%20Kaggle-152844?style=for-the-badge&logo=kaggle&logoColor=40C4FF)](https://www.kaggle.com/code/rasyasamrid/nyc-flight-delays-an-xgboost-sensitivity-check)
+
+[**Explore the globe**](https://flightscope-five.vercel.app/) · [Training pipeline](prepare.py) · [Saved model and scores](web/model.json) · [GitHub Notebook](analysis-check.ipynb) · [CI](https://github.com/rrasa/flightscope/actions/workflows/check-results.yml)
 
 **How much evidence is there that the model can distinguish delays of at least 15 minutes?**
 
