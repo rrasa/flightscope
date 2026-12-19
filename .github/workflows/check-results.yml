@@ -1,0 +1,21 @@
+name: Check published analysis
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python verify_results.py
+      - name: Check notebook and script agree
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          nb = json.loads(Path("analysis-check.ipynb").read_text())
+          assert "".join(nb["cells"][1]["source"]) == Path("verify_results.py").read_text()
+          PY

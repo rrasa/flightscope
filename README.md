@@ -1,6 +1,17 @@
 # FlightScope
 
-[**Explore the globe**](https://flightscope-five.vercel.app/) · [Training pipeline](prepare.py) · [Saved model and scores](web/model.json)
+[**Explore the globe**](https://flightscope-five.vercel.app/) · [Training pipeline](prepare.py) · [Saved model and scores](web/model.json) · [Notebook](analysis-check.ipynb) · [CI](https://github.com/rrasa/flightscope/actions/workflows/check-results.yml)
+
+**How much evidence is there that the model can distinguish delays of at least 15 minutes?**
+
+The model achieved ROC AUC 0.696 on 67,270 test flights departing New York. The test set covers the final days of each month in 2013. This does not measure performance in a future year.
+
+<details>
+<summary>Verify the published numbers</summary>
+
+From the repository root, run `python verify_results.py` (Python 3.10+). This audit checks published artifacts and stored scores. It does not refit models or independently validate the upstream data.
+
+</details>
 
 Start with **CGK → HND** in the route explorer. Follow the simulated flight from Jakarta to Tokyo, then switch to **Radar** and check the observation time. The globe combines historical routes with a separate feed of aircraft positions.
 
